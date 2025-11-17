@@ -29,9 +29,14 @@ public class MainActivity extends AppCompatActivity {
 
         Button playButton = findViewById(R.id.plButton);
         Button pauseButton = findViewById(R.id.paButton);
+        Button bSonido1 = findViewById(R.id.bSonido1);
+        Button bSonido2 = findViewById(R.id.bSonido2);
+        Button bSonido3 = findViewById(R.id.bSonido3);
+        Button bSonido4 = findViewById(R.id.bSonido4);
         seekBar = findViewById(R.id.seekBar2);
         currentTime = findViewById(R.id.textView);
         totalTime = findViewById(R.id.textView2);
+
 
         mediaPlayer = MediaPlayer.create(this, R.raw.monstruo);
         seekBar.setMax(mediaPlayer.getDuration());
@@ -44,6 +49,19 @@ public class MainActivity extends AppCompatActivity {
             mediaPlayer.start();
             updateSeekBar();
         });
+        bSonido1.setOnClickListener(v ->{
+            MediaPlayer.create(this, R.raw.encendercoche);
+        });
+        bSonido2.setOnClickListener(v ->{
+            MediaPlayer.create(this, R.raw.sonidocoche);
+        });
+        bSonido3.setOnClickListener(v ->{
+            MediaPlayer.create(this, R.raw.cocheahogado);
+        });
+        bSonido4.setOnClickListener(v ->{
+            MediaPlayer.create(this, R.raw.sonidococheacelerar);
+        });
+
 
 
         pauseButton.setOnClickListener(v -> mediaPlayer.pause());
