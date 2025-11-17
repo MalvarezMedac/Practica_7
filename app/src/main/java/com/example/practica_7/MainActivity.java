@@ -33,11 +33,12 @@ public class MainActivity extends AppCompatActivity {
         currentTime = findViewById(R.id.textView);
         totalTime = findViewById(R.id.textView2);
 
-        mediaPlayer = MediaPlayer.create(this, R.raw.tainy_monstruo_with_feid);
+        mediaPlayer = MediaPlayer.create(this, R.raw.monstruo);
         seekBar.setMax(mediaPlayer.getDuration());
         totalTime.setText(formatTime(mediaPlayer.getDuration()));
 
-        String nombre = getResources().getResourceEntryName(R.raw.tainy_monstruo_with_feid);
+        String nombre = getResources().getResourceEntryName(R.raw.monstruo);
+        tNombreCancion = findViewById(R.id.tNombreCancion);
         tNombreCancion.setText(nombre);
         playButton.setOnClickListener(v -> {
             mediaPlayer.start();
